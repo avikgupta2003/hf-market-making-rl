@@ -1,0 +1,36 @@
+# config/params.yaml
+environment:
+  tick_size: 0.01
+  initial_price: 100.0
+  trading_period: 120.0  # seconds
+  time_steps: 12
+  order_size: 100
+  
+  # Poisson model parameters (Cont et al. 2010)
+  lambda_mo: 1.0    # Market order arrival rate
+  lambda_lo: 1.5    # Limit order arrival rate
+  lambda_cancel: 0.5  # Cancellation rate
+
+q_learning:
+  learning_rate: 0.1
+  discount_factor: 0.99
+  initial_epsilon: 1.0
+  epsilon_decay: 0.9995
+  min_epsilon: 0.01
+  risk_aversion: 0.1
+  
+  # Reward function parameters (Equation 1)
+  reward_a: 1.0
+  reward_b: 0.01
+
+avellaneda_stoikov:
+  gamma: 0.1
+  sigma: 0.1
+  kappa: 0.1
+
+training:
+  n_episodes: 10000
+  warmup_seconds: 300.0
+
+evaluation:
+  n_episodes: 2000
